@@ -79,20 +79,45 @@
   border-bottom: 1px solid var(--border-color);
   display: block;
   text-decoration: none;
-  
+
   &:hover {
     background: var(--sky-blue-light);
   }
-  
+
   .result-title {
     font-weight: 700;
     color: var(--text-color);
     display: block;
     margin-bottom: 0.25rem;
   }
-  
+
   .result-snippet {
     font-size: 0.875rem;
     color: var(--text-muted);
+  }
+}
+
+.search-loading {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.search-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--cool-sky);
+  border-radius: 50%;
+  animation: search-spinner-rotate 0.6s linear infinite;
+}
+
+@keyframes search-spinner-rotate {
+  to {
+    transform: rotate(360deg);
   }
 }

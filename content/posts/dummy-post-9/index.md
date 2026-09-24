@@ -2,7 +2,7 @@
 title: "Belajar Go (Golang) dari Nol: Catatan Hari Pertama"
 date: 2026-04-07T10:00:00+07:00
 draft: false
-author: "sinau-theme"
+author: "alex"
 description: "Catatan belajar bahasa pemrograman Go dari instalasi, syntax dasar, hingga membuat program CLI pertama."
 categories: ["Coding"]
 tags: ["golang", "programming", "tutorial", "cli"]

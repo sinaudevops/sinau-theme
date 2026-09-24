@@ -2,7 +2,7 @@
 title: "CI/CD Pipeline Sederhana dengan GitHub Actions"
 date: 2026-04-10T09:00:00+07:00
 draft: false
-author: "sinau-theme"
+author: "budi"
 description: "Otomatisasi proses build, test, dan deploy blog Hugo setiap kali ada push ke repository utama."
 categories: ["DevOps"]
 tags: ["github-actions", "cicd", "automation", "hugo"]

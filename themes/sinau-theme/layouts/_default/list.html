@@ -3,7 +3,13 @@
   {{/* BLOG GRID — list artikel dalam section/taxonomy ini */}}
   {{- $paginator := .Paginate .Pages -}}
 
-  <section class="blog-grid-section">
+  <main class="page-container">
+    <header class="page-header">
+      <h1 class="page-title">{{ .Title }}</h1>
+      <p class="page-description">{{ $paginator.TotalNumberOfElements }} Artikel</p>
+    </header>
+
+    <section class="blog-grid-section">
     <div class="blog-grid">
 
       {{- range $paginator.Pages -}}
@@ -11,12 +17,14 @@
         <a href="{{ .RelPermalink }}" class="blog-card-image">
           {{- if .Params.image -}}
             {{/* Menggunakan partial image.html: Mendukung Leaf Bundle, WebP, dan mem-fix Relative Path */}}
-            {{ partial "image.html" (dict "url" .Params.image "page" . "alt" .Title) }}
+            {{ partial "image.html" (dict "url" .Params.image "page" . "alt" .Title "sizes" "(max-width: 900px) 50vw, 33vw") }}
           {{- else -}}
             {{/* Fallback / Placeholder jika author lupa mengisi gambar */}}
-            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500&q=80&fit=crop" 
-                 alt="Ilustrasi default untuk {{ .Title }}" 
-                 loading="lazy" 
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500&q=80&fit=crop"
+                 alt="Ilustrasi default untuk {{ .Title }}"
+                 width="500"
+                 height="281"
+                 loading="lazy"
                  decoding="async">
           {{- end -}}
         </a>
@@ -42,6 +50,7 @@
     {{/* PAGINATION */}}
     {{ partial "pagination.html" . }}
 
-  </section>
+    </section>
+  </main>
 
 {{ end }}

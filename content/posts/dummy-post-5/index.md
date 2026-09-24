@@ -2,7 +2,7 @@
 title: "Hardening VPS: Checklist Keamanan Dasar Server Linux"
 date: 2026-04-11T10:00:00+07:00
 draft: false
-author: "sinau-theme"
+author: "budi"
 description: "Panduan mengamankan server mulai dari SSH key, firewall UFW, fail2ban, hingga automatic security updates."
 categories: ["Keamanan"]
 tags: ["security", "vps", "linux", "ssh", "firewall"]

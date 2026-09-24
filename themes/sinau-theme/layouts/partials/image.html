@@ -1,27 +1,78 @@
-{{/* layouts/partials/image.html */}}
+{{/*
+  IMAGE PARTIAL — Optimized responsive image handling
+
+  Params:
+    url       - Image path (required)
+    page      - Current page context (required, for .Resources.GetMatch)
+    alt       - Alt text (required)
+    class     - CSS classes (optional)
+    sizes     - HTML sizes attribute (optional, default "100vw")
+    loading   - "lazy" or "eager" (optional, default "lazy")
+    fetchpriority - "auto", "high", "low" (optional, omitted if not set)
+
+  For local images: generates srcset with 400w/800w candidates, WebP q80
+  For external URLs: bare img with no srcset
+*/}}
 {{- $imgUrl := .url -}}
 {{- $page := .page -}}
 {{- $alt := .alt | default "Thumbnail" -}}
 {{- $class := .class | default "" -}}
+{{- $sizes := .sizes | default "100vw" -}}
+{{- $loading := .loading | default "lazy" -}}
+{{- $fetchpriority := .fetchpriority -}}
 
 {{- if strings.HasPrefix $imgUrl "http" -}}
-  {{/* Gambar Eksternal */}}
-  <img src="{{ $imgUrl }}" alt="{{ $alt }}" {{ with $class }}class="{{ . }}"{{ end }} loading="lazy" decoding="async">
+  {{/* External URL — no srcset */}}
+  <img src="{{ $imgUrl }}"
+       alt="{{ $alt }}"
+       {{ with $class }}class="{{ . }}"{{ end }}
+       loading="{{ $loading }}"
+       {{ with $fetchpriority }}fetchpriority="{{ . }}"{{ end }}
+       decoding="async">
 {{- else -}}
-  {{/* Mencari Gambar Lokal di Resources (Leaf Bundle) */}}
+  {{/* Local image in Leaf Bundle */}}
   {{- $locImg := $page.Resources.GetMatch $imgUrl -}}
   {{- if $locImg -}}
-    {{/* Proses Gambar: Resize ke 600px width untuk thumbnail grid */}}
-    {{- $optimized := $locImg.Process "resize 600x webp q80" -}}
-    <img src="{{ $optimized.RelPermalink }}" 
-         width="{{ $optimized.Width }}" 
-         height="{{ $optimized.Height }}" 
-         alt="{{ $alt }}" 
+    {{/* Build srcset: filter candidates (400, 800) to <= source width */}}
+    {{- $candidates := slice 400 800 -}}
+    {{- $srcsetEntries := slice -}}
+    {{- range $w := $candidates -}}
+      {{- if le $w $locImg.Width -}}
+        {{- $resized := $locImg.Process (printf "resize %dx webp q80" $w) -}}
+        {{- $srcsetEntries = $srcsetEntries | append (printf "%s %dw" $resized.RelPermalink $w) -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{/* Fallback: if no candidates survived (source < 400px), use source width */}}
+    {{- if eq (len $srcsetEntries) 0 -}}
+      {{- $resized := $locImg.Process (printf "resize %dx webp q80" $locImg.Width) -}}
+      {{- $srcsetEntries = $srcsetEntries | append (printf "%s %dw" $resized.RelPermalink $locImg.Width) -}}
+    {{- end -}}
+
+    {{/* Main img src: use largest candidate (or source if smaller than 400) */}}
+    {{- $mainWidth := $locImg.Width -}}
+    {{- if gt $locImg.Width 800 -}}
+      {{- $mainWidth = 800 -}}
+    {{- end -}}
+    {{- $mainImg := $locImg.Process (printf "resize %dx webp q80" $mainWidth) -}}
+
+    <img src="{{ $mainImg.RelPermalink }}"
+         srcset="{{ delimit $srcsetEntries ", " }}"
+         sizes="{{ $sizes }}"
+         width="{{ $mainImg.Width }}"
+         height="{{ $mainImg.Height }}"
+         alt="{{ $alt }}"
          {{ with $class }}class="{{ . }}"{{ end }}
-         loading="lazy" 
+         loading="{{ $loading }}"
+         {{ with $fetchpriority }}fetchpriority="{{ . }}"{{ end }}
          decoding="async">
   {{- else -}}
-    {{/* Jika tidak ketemu di resources, tampilkan apa adanya */}}
-    <img src="{{ $imgUrl }}" alt="{{ $alt }}" {{ with $class }}class="{{ . }}"{{ end }} loading="lazy" decoding="async">
+    {{/* Fallback: file not found in resources */}}
+    <img src="{{ $imgUrl }}"
+         alt="{{ $alt }}"
+         {{ with $class }}class="{{ . }}"{{ end }}
+         loading="{{ $loading }}"
+         {{ with $fetchpriority }}fetchpriority="{{ . }}"{{ end }}
+         decoding="async">
   {{- end -}}
 {{- end -}}

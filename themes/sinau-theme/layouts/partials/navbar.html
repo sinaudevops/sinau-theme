@@ -13,7 +13,7 @@
     </a>
   </div>
 
-  <nav class="navbar-menu">
+  <nav class="navbar-menu" id="navbar-menu">
     {{- range .Site.Menus.main -}}
       <a href="{{ .URL }}"{{- if $.IsMenuCurrent "main" . }} class="active"{{- end -}}>
         {{- .Name -}}
@@ -35,4 +35,11 @@
     {{- end -}}
     <a href="#" class="navbar-icon" title="Bahasa">🌐 ID</a>
   </div>
+
+  <button type="button" id="mobile-menu-toggle" class="hamburger-btn"
+    aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navbar-menu">
+    <span class="hamburger-bar"></span>
+    <span class="hamburger-bar"></span>
+    <span class="hamburger-bar"></span>
+  </button>
 </header>

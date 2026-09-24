@@ -2,7 +2,7 @@
 title: "Membangun Blog dengan Hugo dan GitHub Pages"
 date: 2026-04-13T09:00:00+07:00
 draft: false
-author: "sinau-theme"
+author: "sarah"
 description: "Tutorial lengkap membangun blog statis dengan Hugo dan deploy gratis ke GitHub Pages dengan GitHub Actions."
 categories: ["Coding"]
 tags: ["hugo", "github", "blog", "static-site"]

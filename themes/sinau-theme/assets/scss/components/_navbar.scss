@@ -44,8 +44,26 @@
   padding-right: 1.25rem;
   border-right: 1px solid $color-border;
 
-  @include mobile {
+  @include tablet {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
     display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 0.75rem 0;
+    border: none;
+    border-top: 1px solid $color-border;
+    background: $color-bg-base;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 999;
+
+    &.is-open {
+      display: flex;
+    }
   }
 
   a {
@@ -54,6 +72,13 @@
     color: $color-text-muted;
     transition: color 0.2s ease;
     white-space: nowrap;
+
+    @include tablet {
+      padding: 0.75rem 1.5rem;
+      width: 100%;
+      font-size: 0.9375rem;
+      white-space: normal;
+    }
 
     &:hover,
     &.active {
@@ -102,4 +127,50 @@
 .logo-svg {
   width: 24px;
   height: 24px;
+}
+
+// Mobile hamburger menu button
+.hamburger-btn {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  @include tablet {
+    display: flex;
+  }
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.hamburger-bar {
+  width: 22px;
+  height: 2px;
+  background: $color-text-muted;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+
+  .hamburger-btn.is-open & {
+    &:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    &:nth-child(2) {
+      opacity: 0;
+    }
+
+    &:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
 }

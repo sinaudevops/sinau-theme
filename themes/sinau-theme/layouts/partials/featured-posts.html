@@ -19,16 +19,16 @@
   <div class="splide featured-splide" aria-label="Popular Posts Slider">
     <div class="splide__track">
       <ul class="splide__list">
-        {{- range $featured -}}
+        {{- range $i, $post := $featured -}}
         <li class="splide__slide">
           <article class="featured-card">
-            <a href="{{ .RelPermalink }}">
-              {{- if .Params.image -}}
-                {{ partial "image.html" (dict "url" .Params.image "page" . "alt" .Title) }}
+            <a href="{{ $post.RelPermalink }}">
+              {{- if $post.Params.image -}}
+                {{ partial "image.html" (dict "url" $post.Params.image "page" $post "alt" $post.Title "sizes" "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw" "loading" (cond (eq $i 0) "eager" "lazy") "fetchpriority" (cond (eq $i 0) "high" "")) }}
               {{- else -}}
-                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500&q=80&fit=crop" alt="{{ $.Title }}">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500&q=80&fit=crop" alt="{{ $post.Title }}" width="500" height="281" {{ if eq $i 0 }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
               {{- end -}}
-              <h3>{{ .Title }}</h3>
+              <h3>{{ $post.Title }}</h3>
             </a>
           </article>
         </li>

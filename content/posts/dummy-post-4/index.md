@@ -2,7 +2,7 @@
 title: "Membangun Homelab dari Raspberry Pi Hingga Proxmox Cluster"
 date: 2026-04-12T08:00:00+07:00
 draft: false
-author: "sinau-theme"
+author: "budi"
 description: "Dokumentasi perjalanan membangun lab server pribadi di rumah untuk belajar dan eksperimen DevOps."
 categories: ["Self-Hosting"]
 tags: ["homelab", "proxmox", "raspberry-pi", "networking"]

@@ -9,6 +9,12 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
         const windowScroll = document.body.scrollTop || document.documentElement.scrollTop;
         const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+
+        if (height <= 0) {
+            progressBar.style.width = '0%';
+            return;
+        }
+
         const scrolled = (windowScroll / height) * 100;
         progressBar.style.width = scrolled + '%';
     });

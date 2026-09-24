@@ -2,7 +2,7 @@
 title: "Workflow Menulis Teknis: Obsidian → Hugo → Publish"
 date: 2026-04-05T08:00:00+07:00
 draft: false
-author: "sinau-theme"
+author: "sarah"
 description: "Bagaimana menyusun workflow menulis catatan teknis dari draft di Obsidian hingga terbit di blog Hugo."
 categories: ["Produktivitas"]
 tags: ["obsidian", "hugo", "writing", "workflow"]

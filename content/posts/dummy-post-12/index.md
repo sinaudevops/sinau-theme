@@ -2,7 +2,7 @@
 title: "Monitoring Server dengan Uptime Kuma"
 date: 2026-04-04T10:00:00+07:00
 draft: false
-author: "sinau-theme"
+author: "budi"
 description: "Setup Uptime Kuma sebagai monitoring dashboard untuk memantau uptime semua layanan self-hosted."
 categories: ["DevOps"]
 tags: ["monitoring", "uptime-kuma", "docker", "self-hosting"]

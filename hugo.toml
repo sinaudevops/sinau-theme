@@ -1,12 +1,18 @@
 # baseURL sengaja dikosongkan. 
 # Akan di-override oleh argumen CLI (-b) atau variabel HUGO_BASEURL Netlify
 baseURL = ''
-languageCode = 'id'
+locale = 'id'
 title = 'sinau-theme'
 theme = 'sinau-theme'
 
 # Pagination
 paginate = 6
+
+# Image Processing
+[imaging]
+  resampleFilter = "Lanczos"
+  quality = 82
+  anchor = "smart"
 
 # Main sections (untuk query .Site.RegularPages)
 [params]
@@ -37,12 +43,11 @@ paginate = 6
   # Page Header
   pageTitle = "Catatan Teknis — Linux, DevOps, dan Self-Hosting"
 
-  # Newsletter CTA
-  [params.newsletter]
-    title = "Ikuti Catatan Teknis."
-    description = "Dapatkan notifikasi tulisan terbaru langsung via RSS atau email."
-    buttonText = "Langganan"
-    placeholder = "email@kamu.com"
+  # Follow CTA (RSS + Social)
+  [params.followCta]
+    title = "Jangan Lewatkan Update Terbaru"
+    description = "Ikuti catatan teknis via RSS atau media sosial."
+    rssText = "Ikuti via RSS"
 
   # Footer
   [params.footer]

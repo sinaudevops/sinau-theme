@@ -2,7 +2,7 @@
 title: "Panduan Self-Hosting: Mengapa dan Bagaimana"
 date: 2026-04-14T10:00:00+07:00
 draft: false
-author: "sinau-theme"
+author: "alex"
 description: "Kenapa self-hosting bisa menjadi pilihan terbaik untuk privasi dan kontrol penuh atas data dan layanan digital Anda."
 categories: ["Self-Hosting"]
 tags: ["self-hosting", "vps", "privacy", "docker"]

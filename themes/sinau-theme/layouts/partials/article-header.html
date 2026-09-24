@@ -36,6 +36,6 @@
 {{/* Featured Image (hanya muncul jika ada .Params.image di front matter) */}}
 {{- with .Params.image -}}
 <figure class="article-featured-image">
-  <img src="{{ . }}" alt="{{ $.Title }}">
+  {{ partial "image.html" (dict "url" . "page" $ "alt" $.Title "loading" "eager" "fetchpriority" "high" "sizes" "(max-width: 800px) 100vw, 800px") }}
 </figure>
 {{- end -}}

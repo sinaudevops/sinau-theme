@@ -44,6 +44,11 @@
     color: #4ade80; /* Success green */
     border-color: #4ade80;
   }
+
+  &.copy-error {
+    color: #f87171; /* Error red */
+    border-color: #f87171;
+  }
 }
 
 /* Ensure long code doesn't overlap button too much on small screens */

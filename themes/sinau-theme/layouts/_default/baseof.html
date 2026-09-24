@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode | default "id" }}">
+<html lang="{{ .Site.Language.Locale | default "id" }}">
 
 <head>
   <meta charset="UTF-8">
@@ -74,8 +74,8 @@
   {{/* ===== MAIN CONTENT (diisi oleh setiap template) ===== */}}
   {{ block "main" . }}{{ end }}
 
-  {{/* ===== NEWSLETTER CTA ===== */}}
-  {{ partial "newsletter.html" . }}
+  {{/* ===== FOLLOW CTA (RSS + Social) ===== */}}
+  {{ partial "follow-cta.html" . }}
 
   {{/* ===== FOOTER ===== */}}
   {{ partial "footer.html" . }}

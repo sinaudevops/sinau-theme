@@ -1,0 +1,71 @@
+.follow-cta {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: $color-bg-light;
+  border-top: 1px solid $color-border;
+
+  &-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $color-heading;
+    margin-bottom: 0.5rem;
+  }
+
+  &-desc {
+    color: $color-text-muted;
+    margin-bottom: 2rem;
+  }
+
+  &-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  &-rss-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: $color-primary;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+
+    &:hover {
+      background: $color-primary-dark;
+    }
+  }
+
+  &-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  &-social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: $color-text-muted;
+    border: 1px solid $color-border;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: $color-primary;
+      border-color: $color-primary;
+      background: $color-primary-light-bg;
+    }
+  }
+
+  &-svg {
+    width: 18px;
+    height: 18px;
+  }
+}

@@ -2,7 +2,7 @@
 title: "Setup Server Ubuntu dari Nol Sampai Production"
 date: 2026-04-15T11:00:00+07:00
 draft: false
-author: "sinau-theme"
+author: "budi"
 description: "Catatan pribadi menyiapkan VPS baru berbasis Ubuntu Server 22.04 LTS dari kondisi blank hingga siap hosting berbagai aplikasi web."
 categories: ["Linux"]
 tags: ["ubuntu", "vps", "server", "ssh"]

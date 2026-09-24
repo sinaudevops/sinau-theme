@@ -9,6 +9,8 @@
     const searchInput = document.getElementById('search-input');
     const searchResults = document.getElementById('search-results');
     const searchEmpty = document.getElementById('search-empty');
+    const searchLoading = document.getElementById('search-loading');
+    const defaultEmptyText = searchEmpty.textContent;
 
     let fuse;
     let isIndexLoaded = false;
@@ -21,8 +23,9 @@
       searchModal.style.display = 'flex';
       searchInput.focus();
 
-      // Fetch Index.json secara lazy-load ketika search pertama kali diklik 
+      // Fetch Index.json secara lazy-load ketika search pertama kali diklik
       if (!isIndexLoaded) {
+        searchLoading.style.display = 'flex';
         fetch('{{ "index.json" | relURL }}')
           .then(response => response.json())
           .then(data => {
@@ -41,8 +44,14 @@
             };
             fuse = new Fuse(data, options);
             isIndexLoaded = true;
+            searchLoading.style.display = 'none';
           })
-          .catch(err => console.error("Gagal meload search index:", err));
+          .catch(err => {
+            searchLoading.style.display = 'none';
+            searchEmpty.textContent = 'Gagal memuat data pencarian. Coba lagi nanti.';
+            searchEmpty.style.display = 'block';
+            console.error("Gagal meload search index:", err);
+          });
       }
     });
 
@@ -64,6 +73,7 @@
       const results = fuse.search(query);
 
       if (results.length === 0) {
+        searchEmpty.textContent = defaultEmptyText;
         searchEmpty.style.display = 'block';
       } else {
         searchEmpty.style.display = 'none';

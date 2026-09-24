@@ -2,7 +2,7 @@
 title: "Memasang Plausible Analytics di VPS Sendiri"
 date: 2026-04-06T09:00:00+07:00
 draft: false
-author: "sinau-theme"
+author: "alex"
 description: "Alternatif Google Analytics yang ringan, privacy-friendly, dan bisa di-host sendiri menggunakan Docker."
 categories: ["Self-Hosting"]
 tags: ["plausible", "analytics", "privacy", "docker"]

@@ -9,7 +9,8 @@
   </header>
 
   <div class="archive-container">
-    {{- range .Site.RegularPages.GroupByDate "2006" -}}
+    {{- $mainSections := site.Params.mainSections | default (slice "posts") -}}
+    {{- range (where .Site.RegularPages "Type" "in" $mainSections).GroupByDate "2006" -}}
     <div class="archive-year-group">
       <h2 class="archive-year">{{ .Key }}</h2>
       <ul class="archive-list">

@@ -1,0 +1,30 @@
+{{/*
+  FOLLOW / RSS CTA PARTIAL
+  Data source: .Site.Params.followCta (dari hugo.toml)
+  Data source: .Site.Params.social (dari hugo.toml)
+  Bisa di-disable per halaman dengan front matter: followCta: false
+*/}}
+{{- $showFollowCta := true -}}
+{{- if eq (printf "%v" .Params.followCta) "false" -}}
+  {{- $showFollowCta = false -}}
+{{- end -}}
+
+{{- if $showFollowCta -}}
+<section class="follow-cta">
+  <h2 class="follow-cta-title">{{ .Site.Params.followCta.title | default "Jangan Lewatkan Update Terbaru" }}</h2>
+  <p class="follow-cta-desc">{{ .Site.Params.followCta.description | default "Ikuti catatan teknis via RSS atau media sosial." }}</p>
+  <div class="follow-cta-actions">
+    {{- with .OutputFormats.Get "rss" -}}
+    <a href="{{ .Permalink }}" class="follow-cta-rss-btn">
+      {{ partial "icon.html" (dict "name" "rss" "class" "follow-cta-icon") }}
+      {{ $.Site.Params.followCta.rssText | default "Ikuti via RSS" }}
+    </a>
+    {{- end -}}
+    {{- range .Site.Params.social -}}
+      <a href="{{ .url }}" class="follow-cta-social-icon" title="{{ .name }}">
+        {{ partial "icon.html" (dict "name" .icon "class" "follow-cta-svg") }}
+      </a>
+    {{- end -}}
+  </div>
+</section>
+{{- end -}}

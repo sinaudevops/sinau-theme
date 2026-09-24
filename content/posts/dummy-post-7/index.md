@@ -2,7 +2,7 @@
 title: "Konfigurasi Nginx Reverse Proxy untuk Pemula"
 date: 2026-04-09T10:00:00+07:00
 draft: false
-author: "sinau-theme"
+author: "alex"
 description: "Langkah demi langkah menyiapkan Nginx sebagai reverse proxy untuk mengarahkan traffic ke berbagai aplikasi di satu server."
 categories: ["Linux"]
 tags: ["nginx", "reverse-proxy", "server", "docker"]

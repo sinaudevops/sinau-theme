@@ -2,7 +2,7 @@
 title: "Mengelola 20+ Aplikasi dengan Docker Compose di VPS Murah"
 date: 2026-04-08T09:00:00+07:00
 draft: false
-author: "sinau-theme"
+author: "budi"
 description: "Cara menyusun stack Docker yang rapi, efisien, dan mudah dikelola untuk berbagai layanan di satu VPS."
 categories: ["DevOps"]
 tags: ["docker", "docker-compose", "vps", "self-hosting"]
