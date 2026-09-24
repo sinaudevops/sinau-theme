@@ -9,7 +9,7 @@
 # ENVIRONMENT: PRODUCTION
 [context.production]
   command = "hugo --gc --minify -b $URL"
-  environment = { HUGO_ENV = "production" }
+  environment = { HUGO_ENV = "production", HUGO_BASEURL = "$URL" }
 
 # ENVIRONMENT: BRANCH DEPLOYMENT (misal untuk branch 'development')
 [context.branch-deploy]

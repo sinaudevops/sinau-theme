@@ -3,7 +3,7 @@
   Menghindari pengumpulan data di environment development.
 */ -}}
 
-{{- if not .Site.IsServer -}}
+{{- if ne (os.Getenv "HUGO_ENV") "development" -}}
   {{- with .Site.Params.analytics -}}
     
     {{- /* Umami Analytics */ -}}

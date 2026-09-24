@@ -9,9 +9,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Common Commands
 
 ### Development
-- `hugo server` - Start local dev server (accessible at http://localhost:1313)
-- `hugo server -D` - Include draft posts in preview
-- `hugo server --disableFastRender` - Full rebuild on file changes (useful for layout debugging)
+- `HUGO_ENV=development hugo server` - Start local dev server (accessible at http://localhost:1313)
+- `HUGO_ENV=development hugo server -D` - Include draft posts in preview (analytics disabled)
+- `HUGO_ENV=development hugo server --disableFastRender` - Full rebuild on file changes (useful for layout debugging)
+
+**Note:** `HUGO_ENV=development` disables analytics script injection during development
 
 ### Build & Deployment
 - `hugo --gc --minify` - Production build (optimized, removes unused CSS, minified output)
