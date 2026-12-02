@@ -1,9 +1,20 @@
 <!DOCTYPE html>
+<<<<<<< HEAD
 <html lang="{{ .Site.Language.Locale | default "id" }}">
+=======
+<html lang="{{ .Site.Language.Lang }}">
+>>>>>>> f73f51e871df5ec6c0e7b760329425fd011a5cfc
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  {{/* ===== MULTILINGUAL SEO (HREFLANG) ===== */}}
+  {{ range .AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+  {{ end }}
+  <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+  <link rel="alternate" hreflang="{{ .Site.Language.Lang }}" href="{{ .Permalink }}">
 
   {{/* ===== TITLE TAG ===== */}}
   <title>
