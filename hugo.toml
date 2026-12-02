@@ -47,7 +47,8 @@ defaultContentLanguageInSubdir = false # ID di root (/), EN di subfolder (/en/)
         copyright = "sinau-theme. Personal technical blog. Built with Hugo."
 
 # Pagination
-paginate = 6
+[pagination]
+  pagerSize = 6
 
 # Image Processing
 [imaging]
