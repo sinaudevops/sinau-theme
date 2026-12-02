@@ -23,7 +23,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### Testing/Debugging
 - Build locally before pushing to verify output
 - Check `public/` directory after build to inspect generated HTML/CSS
-- Hugo version: 0.124.1 (set in netlify.toml for consistency)
+- Hugo version: 0.161.0 (set in netlify.toml for consistency)
 
 ## Project Structure
 
@@ -130,7 +130,7 @@ author: "alex"                     # Optional: matches params.authors id
   - `production` - Main branch (uses `$URL` env var for base URL)
   - `branch-deploy` - Feature branches (uses `$DEPLOY_PRIME_URL`)
   - `deploy-preview` - Pull requests (uses `$DEPLOY_PRIME_URL`)
-- **Hugo Version**: 0.124.1 (pinned in netlify.toml)
+- **Hugo Version**: 0.161.0 (pinned in netlify.toml)
 
 Environment variables override in netlify.toml:
 - `HUGO_BASEURL` → `baseURL` in hugo.toml (empty by default, overridden per context)

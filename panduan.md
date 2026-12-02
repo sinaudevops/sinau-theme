@@ -48,7 +48,8 @@ locale = 'id'
 title = 'Nama Blog Anda'
 
 # Pagination: berapa artikel per halaman
-paginate = 6
+[pagination]
+  pagerSize = 6
 
 # Kategori yang dianggap "konten utama" (posts vs pages)
 [params]
@@ -194,7 +195,7 @@ Sertakan `netlify.toml` di root repo:
   command = "hugo --gc --minify"
 
 [build.environment]
-  HUGO_VERSION = "0.124.1"
+  HUGO_VERSION = "0.161.0"
 
 [context.production]
   command = "hugo --gc --minify -b $URL"
@@ -269,7 +270,7 @@ Homepage (`layouts/index.html`) menampilkan tiga section **hanya di halaman 1** 
 
 3. **Grid "ARTIKEL TERBARU"** (berpaginasi)
    - Tampil di halaman 1, 2, 3, dst.
-   - Paginate per 6 artikel (configurable via `paginate` di `hugo.toml`).
+   - Paginate per 6 artikel (configurable via `[pagination] pagerSize` di `hugo.toml`).
    - Setiap kartu punya image, kategori badge, title, excerpt.
 
 ### 2.2 Referensi Front Matter Lengkap

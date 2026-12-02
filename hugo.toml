@@ -9,8 +9,8 @@ defaultContentLanguageInSubdir = false # ID di root (/), EN di subfolder (/en/)
 
 [languages]
   [languages.id]
-    languageCode = 'id'
-    languageName = 'ID'
+    locale = 'id'
+    label = 'ID'
     weight = 1
     title = 'sinau-theme.'
     [languages.id.params]
@@ -28,8 +28,8 @@ defaultContentLanguageInSubdir = false # ID di root (/), EN di subfolder (/en/)
         copyright = "sinau-theme. Blog teknis pribadi. Dibuat dengan Hugo."
 
   [languages.en]
-    languageCode = 'en'
-    languageName = 'EN'
+    locale = 'en'
+    label = 'EN'
     weight = 2
     title = 'sinau-theme.'
     [languages.en.params]
@@ -47,7 +47,8 @@ defaultContentLanguageInSubdir = false # ID di root (/), EN di subfolder (/en/)
         copyright = "sinau-theme. Personal technical blog. Built with Hugo."
 
 # Pagination
-paginate = 6
+[pagination]
+  pagerSize = 6
 
 # Image Processing
 [imaging]
